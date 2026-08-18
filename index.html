@@ -1,0 +1,64 @@
+<!doctype html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#000">
+<link rel="manifest" href="manifest.json">
+<title>Coin Simulator</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f7f7f7;font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display",Arial;color:#111}
+.app{max-width:430px;margin:auto;min-height:100vh;background:white}.top{background:#000;color:#fff;padding:52px 20px 24px}
+.badge{display:inline-block;background:#ff2d55;color:white;border-radius:999px;padding:5px 9px;font-size:11px;font-weight:700;margin-bottom:15px}
+h1{font-size:27px;margin:0 0 5px}.sub{opacity:.7;font-size:13px}
+.card{margin:16px;background:#fff;border-radius:18px;padding:20px;box-shadow:0 4px 20px #00000012}
+.label{font-size:12px;color:#777}.balance{font-size:38px;font-weight:800;margin:5px 0 18px}
+button{border:0;border-radius:13px;padding:13px 16px;font-weight:700;font-size:15px;cursor:pointer}
+.primary{background:#111;color:#fff;width:100%}.row{display:flex;gap:10px}.row button{flex:1}
+input{width:100%;padding:14px;border:1px solid #ddd;border-radius:12px;font-size:16px;margin:8px 0 12px}
+.result{padding:13px;border:1px solid #eee;border-radius:12px;margin-top:8px;display:none}
+.avatar{width:38px;height:38px;border-radius:50%;background:linear-gradient(135deg,#ff2d55,#25f4ee);display:inline-flex;align-items:center;justify-content:center;color:#fff;font-weight:800;margin-right:10px}
+.user{display:flex;align-items:center}.small{font-size:12px;color:#777}.success{background:#eaf8ef;color:#147a3d;padding:12px;border-radius:12px;margin-top:12px;display:none}
+.note{font-size:11px;color:#888;text-align:center;padding:10px 20px 30px;line-height:1.5}
+</style>
+</head>
+<body><main class="app">
+<header class="top"><span class="badge">SIMULATOR • NOT REAL</span><h1>Coin Center</h1><div class="sub">Practice sending virtual coins — no real TikTok account or payment is connected.</div></header>
+<section class="card">
+<div class="label">SIMULATED BALANCE</div><div class="balance" id="bal">1,000,000 🪙</div>
+<div class="row"><button onclick="add(10000)">+10K</button><button onclick="add(100000)">+100K</button><button onclick="add(1000000)">+1M</button></div>
+</section>
+<section class="card">
+<div class="label">SEARCH RECIPIENT</div>
+<input id="search" placeholder="Enter a demo username" oninput="findUser()">
+<div id="result" class="result"></div>
+</section>
+<section class="card">
+<div class="label">SEND VIRTUAL COINS</div>
+<input id="amount" type="number" min="1" placeholder="Coin amount">
+<button class="primary" onclick="send()">Send Coins</button>
+<div id="success" class="success"></div>
+</section>
+<div class="note">This is an offline visual simulator. It does not access TikTok, log into accounts, send coins, process payments, or represent a real transaction.</div>
+</main>
+<script>
+let balance=1000000, selected="";
+const demoUsers=["@demo_creator","@test_account","@sample_user","@coin_demo"];
+function money(n){return n.toLocaleString()+" 🪙"}
+function render(){document.getElementById("bal").textContent=money(balance)}
+function add(n){balance+=n;render()}
+function findUser(){
+ const q=document.getElementById("search").value.toLowerCase().trim(), r=document.getElementById("result");
+ if(!q){r.style.display="none";selected="";return}
+ const u=demoUsers.find(x=>x.includes(q.replace("@","")));
+ if(u){selected=u;r.style.display="block";r.innerHTML='<div class="user"><span class="avatar">D</span><div><b>'+u+'</b><div class="small">Demo account • simulator only</div></div></div>'}
+ else{selected="";r.style.display="block";r.innerHTML='<div class="small">No demo account found. Try @demo_creator</div>'}
+}
+function send(){
+ const a=Number(document.getElementById("amount").value), s=document.getElementById("success");
+ if(!selected){alert("Select a demo recipient first.");return}
+ if(!a||a<1){alert("Enter a coin amount.");return}
+ if(a>balance){alert("Insufficient simulated balance.");return}
+ balance-=a;render();s.style.display="block";s.textContent="✓ SIMULATED SUCCESS — "+money(a)+" sent to "+selected+" (not real).";
+}
+render();
+</script></body></html>
